@@ -1,35 +1,22 @@
 {% extends 'base.html' %} {% block content %}
-<form method="post" class="form dark-bg-form">
-    <h3>Sign Up</h3>
+<form method="post" class="form-container styled-form">
+    <h3>Create Account</h3>
     {% if error %}
-        <div class="error">{{ error }}</div>
+    <div class="error-message">{{ error }}</div>
     {% endif %}
-    <div class="form-field">
-        <label for="name">Name:</label>
-        <input
-            type="text"
-            id="name"
-            placeholder="Choose a name"
-            name="name"
-            value="{{ name }}"
-            required
-        />
+    <div class="input-field">
+        <label for="name">Username:</label>
+        <input type="text" id="name" placeholder="Choose username" name="name" value="{{ name }}" required />
     </div>
-    <div class="form-field">
+    <div class="input-field">
         <label for="password">Password:</label>
-        <input
-            type="password"
-            id="password"
-            placeholder="Choose a password"
-            name="password"
-            required
-        />
+        <input type="password" id="password" placeholder="Choose password" name="password" required />
     </div>
-    <div class="btn-container" style="justify-content: center;">
-        <button type="submit" class="btn btn-primary">Sign Up</button>
+    <div class="button-group" style="justify-content: center;">
+        <button type="submit" class="action-btn btn-main">Sign Up</button>
     </div>
-    <div class="bottom-link">
-        <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    <div class="link-text">
+        <p>Already registered? <a href="{{ url_for('user_login') }}">Login Here</a></p>
     </div>
 </form>
 {% endblock %}

@@ -1,39 +1,33 @@
 {% extends 'base.html' %}
 
 {% block header %}
-<div class="profile-container">
-    <div class="profile-pic">
+<div class="user-info">
+    <div class="user-avatar">
         {{ user.profile_pic | safe }}
     </div>
-    <h3>Welcome, {{ session.name }}!</h3>
+    <h3>Hello, {{ session.name }}!</h3>
 </div>
-<div class="header-actions">
-    <a href="{{ url_for('account') }}" class="btn btn-secondary">Account</a>
-    <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+<div class="header-buttons">
+    <a href="{{ url_for('user_account') }}" class="action-btn btn-alt">My Account</a>
+    <a href="{{ url_for('user_logout') }}" class="action-btn btn-warning">Sign Out</a>
 </div>
 {% endblock %}
 
 {% block content %}
-<form method="post" class="form dark-bg-form">
-    <h4>Join or Create a Chat Room</h4>
+<form method="post" class="form-container styled-form">
+    <h4>Join or Start a Room</h4>
     {% if error %}
-        <div class="error">{{ error }}</div>
+    <div class="error-message">{{ error }}</div>
     {% endif %}
-    <div class="form-field">
+    <div class="input-field">
         <label for="code">Room Code:</label>
-        <div class="input-group">
-            <input
-                type="text"
-                id="code"
-                placeholder="Enter a room code"
-                name="code"
-                value="{{ code }}"
-            />
-            <button type="submit" name="join" class="btn btn-secondary">Join</button>
+        <div class="input-wrapper">
+            <input type="text" id="code" placeholder="Type room code" name="code" value="{{ code }}" />
+            <button type="submit" name="join" class="action-btn btn-alt">Join</button>
         </div>
     </div>
-    <div class="btn-container" style="justify-content: center;">
-        <button type="submit" name="create" class="btn btn-primary">Create New Room</button>
+    <div class="button-group" style="justify-content: center;">
+        <button type="submit" name="create" class="action-btn btn-main">Start New Room</button>
     </div>
 </form>
 {% endblock %}

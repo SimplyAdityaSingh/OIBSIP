@@ -1,40 +1,40 @@
 {% extends 'base.html' %}
 
 {% block header %}
-<div class="profile-container">
-    <div class="profile-pic">
+<div class="user-info">
+    <div class="user-avatar">
         {{ users[session.name]['profile_pic'] | safe }}
     </div>
-    <h3>Welcome, {{ session.name }}!</h3>
+    <h3>Hello, {{ session.name }}!</h3>
 </div>
-<div class="header-actions">
-    <a href="{{ url_for('lounge') }}" class="btn btn-secondary">Lounge</a>
-    <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+<div class="header-buttons">
+    <a href="{{ url_for('room_lobby') }}" class="action-btn btn-alt">Lobby</a>
+    <a href="{{ url_for('user_logout') }}" class="action-btn btn-warning">Sign Out</a>
 </div>
 {% endblock %}
 
 {% block content %}
-<div class="dark-bg-form account-container">
-    <h3>Account Settings</h3>
+<div class="styled-form profile-section">
+    <h3>Profile Settings</h3>
 
-    <h5>Your Current Profile Picture:</h5>
-    <div class="current-pic">
+    <h5>Current Avatar:</h5>
+    <div class="avatar-current">
         {{ users[session.name]['profile_pic'] | safe }}
     </div>
 
-    <h5>Choose a new Picture:</h5>
+    <h5>Select New Avatar:</h5>
     <form method="post">
-        <div class="pic-grid">
+        <div class="avatar-selector">
             {% for pic in profile_pics %}
-            <label class="pic-option">
+            <label class="avatar-choice">
                 <input type="radio" name="profile_pic" value="{{ loop.index0 }}" onchange="this.form.submit()">
                 {{ pic | safe }}
             </label>
             {% endfor %}
         </div>
     </form>
-    <div class="bottom-link">
-        <p><a href="{{ url_for('lounge') }}" class="btn btn-secondary">Back to Lounge</a></p>
+    <div class="link-text">
+        <p><a href="{{ url_for('room_lobby') }}" class="action-btn btn-alt">Return to Lobby</a></p>
     </div>
 </div>
 {% endblock %}

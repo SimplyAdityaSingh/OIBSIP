@@ -1,69 +1,68 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const scene = document.querySelector('.default-animation--scene');
-    if (!scene) return;
+    const gridContainer = document.querySelector('.animation-grid');
+    if (!gridContainer) return;
 
-    // --- Configuration from React component props ---
-    const gridSize = 20;
-    const maxAngle = 45;
-    const radius = 3;
-    const easing = 'power3.out';
-    const duration = { enter: 0.3, leave: 0.6 };
-    const faceColor = '#060010';
-    const autoAnimate = true;
-    const rippleOnClick = false;
-    const rippleColor = '#fff';
-    const rippleSpeed = 2;
-    // --- End Configuration ---
+    // Configuration
+    const gridDimension = 20;
+    const tiltAngleMax = 45;
+    const effectRadius = 3;
+    const animEasing = 'power3.out';
+    const animTiming = { in: 0.3, out: 0.6 };
+    const cubeFaceColor = '#0d0015';
+    const enableAutoAnim = true;
+    const clickRipple = false;
+    const rippleColorValue = '#fff';
+    const rippleVelocity = 2;
 
-    let userActive = false;
-    let idleTimer = null;
-    let raf = null;
-    let simRAF = null;
-    const simPos = { x: Math.random() * gridSize, y: Math.random() * gridSize };
-    const simTarget = { x: Math.random() * gridSize, y: Math.random() * gridSize };
+    let isUserInteracting = false;
+    let inactivityTimeout = null;
+    let animFrame = null;
+    let autoAnimFrame = null;
+    const autoPosition = { x: Math.random() * gridDimension, y: Math.random() * gridDimension };
+    const autoDestination = { x: Math.random() * gridDimension, y: Math.random() * gridDimension };
 
-    // 1. Generate the grid
-    function generateGrid() {
-        scene.innerHTML = ''; // Clear existing content
-        for (let r = 0; r < gridSize; r++) {
-            for (let c = 0; c < gridSize; c++) {
-                const cube = document.createElement('div');
-                cube.classList.add('cube');
-                cube.dataset.row = r;
-                cube.dataset.col = c;
-                cube.innerHTML = `
-                    <div class="cube-face cube-face--top"></div>
-                    <div class="cube-face cube-face--bottom"></div>
-                    <div class="cube-face cube-face--left"></div>
-                    <div class="cube-face cube-face--right"></div>
-                    <div class="cube-face cube-face--front"></div>
-                    <div class="cube-face cube-face--back"></div>
+    // Build the cube grid
+    function buildCubeGrid() {
+        gridContainer.innerHTML = '';
+        for (let rowIdx = 0; rowIdx < gridDimension; rowIdx++) {
+            for (let colIdx = 0; colIdx < gridDimension; colIdx++) {
+                const cubeElement = document.createElement('div');
+                cubeElement.classList.add('grid-cube');
+                cubeElement.dataset.row = rowIdx;
+                cubeElement.dataset.col = colIdx;
+                cubeElement.innerHTML = `
+                    <div class="cube-side cube-side--top"></div>
+                    <div class="cube-side cube-side--bottom"></div>
+                    <div class="cube-side cube-side--left"></div>
+                    <div class="cube-side cube-side--right"></div>
+                    <div class="cube-side cube-side--front"></div>
+                    <div class="cube-side cube-side--back"></div>
                 `;
-                scene.appendChild(cube);
+                gridContainer.appendChild(cubeElement);
             }
         }
     }
 
-    // 2. Tilt animation logic
-    const tiltAt = (rowCenter, colCenter) => {
-        scene.querySelectorAll('.cube').forEach(cube => {
-            const r = +cube.dataset.row;
-            const c = +cube.dataset.col;
-            const dist = Math.hypot(r - rowCenter, c - colCenter);
+    // Apply tilt effect
+    const applyTiltEffect = (centerRow, centerCol) => {
+        gridContainer.querySelectorAll('.grid-cube').forEach(cube => {
+            const cubeRow = +cube.dataset.row;
+            const cubeCol = +cube.dataset.col;
+            const distance = Math.hypot(cubeRow - centerRow, cubeCol - centerCol);
 
-            if (dist <= radius) {
-                const pct = 1 - dist / radius;
-                const angle = pct * maxAngle;
+            if (distance <= effectRadius) {
+                const intensity = 1 - distance / effectRadius;
+                const tiltAngle = intensity * tiltAngleMax;
                 gsap.to(cube, {
-                    duration: duration.enter,
-                    ease: easing,
+                    duration: animTiming.in,
+                    ease: animEasing,
                     overwrite: true,
-                    rotateX: -angle,
-                    rotateY: angle
+                    rotateX: -tiltAngle,
+                    rotateY: tiltAngle
                 });
             } else {
                 gsap.to(cube, {
-                    duration: duration.leave,
+                    duration: animTiming.out,
                     ease: 'power3.out',
                     overwrite: true,
                     rotateX: 0,
@@ -73,116 +72,116 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // 3. Reset logic
-    const resetAll = () => {
-        scene.querySelectorAll('.cube').forEach(cube =>
+    // Reset all cubes
+    const resetAllCubes = () => {
+        gridContainer.querySelectorAll('.grid-cube').forEach(cube =>
             gsap.to(cube, {
-                duration: duration.leave,
+                duration: animTiming.out,
                 rotateX: 0,
                 rotateY: 0,
                 ease: 'power3.out'
             })
         );
     };
-    
-    // 4. Pointer move handler
-    const onPointerMove = (e) => {
-        userActive = true;
-        if (idleTimer) clearTimeout(idleTimer);
 
-        const rect = scene.getBoundingClientRect();
-        const cellW = rect.width / gridSize;
-        const cellH = rect.height / gridSize;
-        const colCenter = (e.clientX - rect.left) / cellW;
-        const rowCenter = (e.clientY - rect.top) / cellH;
+    // Mouse movement handler
+    const handlePointerMovement = (event) => {
+        isUserInteracting = true;
+        if (inactivityTimeout) clearTimeout(inactivityTimeout);
 
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => tiltAt(rowCenter, colCenter));
+        const bounds = gridContainer.getBoundingClientRect();
+        const cellWidth = bounds.width / gridDimension;
+        const cellHeight = bounds.height / gridDimension;
+        const targetCol = (event.clientX - bounds.left) / cellWidth;
+        const targetRow = (event.clientY - bounds.top) / cellHeight;
 
-        idleTimer = setTimeout(() => {
-            userActive = false;
+        if (animFrame) cancelAnimationFrame(animFrame);
+        animFrame = requestAnimationFrame(() => applyTiltEffect(targetRow, targetCol));
+
+        inactivityTimeout = setTimeout(() => {
+            isUserInteracting = false;
         }, 3000);
     };
 
-    // 5. Click ripple handler
-    const onClick = (e) => {
-        if (!rippleOnClick) return;
-        const rect = scene.getBoundingClientRect();
-        const cellW = rect.width / gridSize;
-        const cellH = rect.height / gridSize;
+    // Click ripple effect
+    const handleClickRipple = (event) => {
+        if (!clickRipple) return;
+        const bounds = gridContainer.getBoundingClientRect();
+        const cellWidth = bounds.width / gridDimension;
+        const cellHeight = bounds.height / gridDimension;
 
-        const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-        const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+        const clickX = event.clientX || (event.touches && event.touches[0].clientX);
+        const clickY = event.clientY || (event.touches && event.touches[0].clientY);
 
-        const colHit = Math.floor((clientX - rect.left) / cellW);
-        const rowHit = Math.floor((clientY - rect.top) / cellH);
+        const hitCol = Math.floor((clickX - bounds.left) / cellWidth);
+        const hitRow = Math.floor((clickY - bounds.top) / cellHeight);
 
-        const baseRingDelay = 0.15;
-        const baseAnimDur = 0.3;
-        const baseHold = 0.6;
+        const ringDelayBase = 0.15;
+        const animDurBase = 0.3;
+        const holdDurBase = 0.6;
 
-        const spreadDelay = baseRingDelay / rippleSpeed;
-        const animDuration = baseAnimDur / rippleSpeed;
-        const holdTime = baseHold / rippleSpeed;
+        const delayPerRing = ringDelayBase / rippleVelocity;
+        const animDuration = animDurBase / rippleVelocity;
+        const holdDuration = holdDurBase / rippleVelocity;
 
-        const rings = {};
-        scene.querySelectorAll('.cube').forEach(cube => {
-            const r = +cube.dataset.row;
-            const c = +cube.dataset.col;
-            const dist = Math.hypot(r - rowHit, c - colHit);
-            const ring = Math.round(dist);
-            if (!rings[ring]) rings[ring] = [];
-            rings[ring].push(cube);
+        const ringGroups = {};
+        gridContainer.querySelectorAll('.grid-cube').forEach(cube => {
+            const cubeRow = +cube.dataset.row;
+            const cubeCol = +cube.dataset.col;
+            const dist = Math.hypot(cubeRow - hitRow, cubeCol - hitCol);
+            const ringNum = Math.round(dist);
+            if (!ringGroups[ringNum]) ringGroups[ringNum] = [];
+            ringGroups[ringNum].push(cube);
         });
 
-        Object.keys(rings)
+        Object.keys(ringGroups)
             .map(Number)
             .sort((a, b) => a - b)
-            .forEach(ring => {
-                const delay = ring * spreadDelay;
-                const faces = rings[ring].flatMap(cube => Array.from(cube.querySelectorAll('.cube-face')));
+            .forEach(ringNum => {
+                const ringDelay = ringNum * delayPerRing;
+                const cubeFaces = ringGroups[ringNum].flatMap(cube => Array.from(cube.querySelectorAll('.cube-side')));
 
-                gsap.to(faces, {
-                    backgroundColor: rippleColor,
+                gsap.to(cubeFaces, {
+                    backgroundColor: rippleColorValue,
                     duration: animDuration,
-                    delay,
+                    delay: ringDelay,
                     ease: 'power3.out'
                 });
-                gsap.to(faces, {
-                    backgroundColor: faceColor,
+                gsap.to(cubeFaces, {
+                    backgroundColor: cubeFaceColor,
                     duration: animDuration,
-                    delay: delay + animDuration + holdTime,
+                    delay: ringDelay + animDuration + holdDuration,
                     ease: 'power3.out'
                 });
             });
     };
-    
-    // 6. Auto-animation (idle) loop
-    const autoAnimateLoop = () => {
-        if (!userActive) {
-            const pos = simPos;
-            const tgt = simTarget;
-            const speed = 0.02;
 
-            pos.x += (tgt.x - pos.x) * speed;
-            pos.y += (tgt.y - pos.y) * speed;
-            tiltAt(pos.y, pos.x);
-            
-            if (Math.hypot(pos.x - tgt.x, pos.y - tgt.y) < 0.1) {
-                simTarget.x = Math.random() * gridSize;
-                simTarget.y = Math.random() * gridSize;
+    // Automatic animation loop
+    const runAutoAnimation = () => {
+        if (!isUserInteracting) {
+            const currentPos = autoPosition;
+            const targetPos = autoDestination;
+            const moveSpeed = 0.02;
+
+            currentPos.x += (targetPos.x - currentPos.x) * moveSpeed;
+            currentPos.y += (targetPos.y - currentPos.y) * moveSpeed;
+            applyTiltEffect(currentPos.y, currentPos.x);
+
+            if (Math.hypot(currentPos.x - targetPos.x, currentPos.y - targetPos.y) < 0.1) {
+                autoDestination.x = Math.random() * gridDimension;
+                autoDestination.y = Math.random() * gridDimension;
             }
         }
-        simRAF = requestAnimationFrame(autoAnimateLoop);
+        autoAnimFrame = requestAnimationFrame(runAutoAnimation);
     };
 
-    // 7. Initialize
-    generateGrid();
-    scene.addEventListener('pointermove', onPointerMove);
-    scene.addEventListener('pointerleave', resetAll);
-    scene.addEventListener('click', onClick);
+    // Initialize everything
+    buildCubeGrid();
+    gridContainer.addEventListener('pointermove', handlePointerMovement);
+    gridContainer.addEventListener('pointerleave', resetAllCubes);
+    gridContainer.addEventListener('click', handleClickRipple);
 
-    if (autoAnimate) {
-        simRAF = requestAnimationFrame(autoAnimateLoop);
+    if (enableAutoAnim) {
+        autoAnimFrame = requestAnimationFrame(runAutoAnimation);
     }
 });

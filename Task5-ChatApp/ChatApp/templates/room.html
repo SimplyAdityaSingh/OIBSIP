@@ -1,28 +1,23 @@
 {% extends 'base.html' %}
 
 {% block header %}
-<span>Chat Room: {{code}}</span>
-<div class="header-actions">
-    <a href="{{ url_for('account') }}" class="btn btn-secondary">Account</a>
-    <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+<span>Room: {{code}}</span>
+<div class="header-buttons">
+  <a href="{{ url_for('user_account') }}" class="action-btn btn-alt">My Account</a>
+  <a href="{{ url_for('user_logout') }}" class="action-btn btn-warning">Sign Out</a>
 </div>
 {% endblock %}
 
 {% block content %}
-<div class="message-box">
-  <div class="messages" id="messages"></div>
-  <div class="inputs">
-    <input
-      type="text"
-      placeholder="Message"
-      name="message"
-      id="message"
-    />
-    <button type="button" name="send" id="send-btn" class="btn btn-primary" onClick="sendMessage()">
+<div class="chat-container">
+  <div class="chat-messages" id="messages"></div>
+  <div class="message-input-area">
+    <input type="text" placeholder="Type your message..." name="message" id="message-text" />
+    <button type="button" name="send" id="submit-message" class="action-btn btn-main" onClick="sendMessage()">
       Send
     </button>
-    <button type="button" name="leave" id="leave-btn" class="btn btn-danger" onClick="leaveRoom()">
-        Leave Room
+    <button type="button" name="leave" id="exit-room" class="action-btn btn-warning" onClick="leaveRoom()">
+      Exit
     </button>
   </div>
 </div>
@@ -30,66 +25,64 @@
   var socketio = io();
 
   socketio.on('connect_error', () => {
-    alert("Name already taken, please choose another.");
-    window.location.href = "{{ url_for('lounge') }}";
+    alert("Username conflict, please select another.");
+    window.location.href = "{{ url_for('room_lobby') }}";
   });
-  const messages = document.getElementById("messages");
-  const username = "{{ session.name }}";
+  const messagesContainer = document.getElementById("messages");
+  const currentUser = "{{ session.name }}";
 
-  const createMessage = (name, msg, time, profilePic) => {
-    const messageDiv = document.createElement("div");
-    messageDiv.classList.add("message");
+  const displayMessage = (userName, msgText, msgTime, userAvatar) => {
+    const msgElement = document.createElement("div");
+    msgElement.classList.add("chat-message");
 
-    // Add 'sent' or 'received' class
-    if (name === username) {
-        messageDiv.classList.add("sent");
+    if (userName === currentUser) {
+      msgElement.classList.add("outgoing");
     } else {
-        messageDiv.classList.add("received");
+      msgElement.classList.add("incoming");
     }
-    
-    const default_pic = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50" fill="#cccccc"/></svg>';
-    const picToDisplay = (profilePic && profilePic !== 'undefined' && profilePic !== 'None') ? profilePic : default_pic;
 
-    const content = `
-    <div class="profile-pic">${picToDisplay}</div>
-    <div class="text">
-        <div><strong>${name}</strong>: ${msg}</div>
-        <span class="muted">${time}</span>
+    const defaultAvatar = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50" fill="#cccccc"/></svg>';
+    const avatarDisplay = (userAvatar && userAvatar !== 'undefined' && userAvatar !== 'None') ? userAvatar : defaultAvatar;
+
+    const messageHTML = `
+    <div class="user-avatar">${avatarDisplay}</div>
+    <div class="message-content">
+        <div><strong>${userName}</strong>: ${msgText}</div>
+        <span class="timestamp">${msgTime}</span>
     </div>
     `;
-    messageDiv.innerHTML = content;
-    messages.appendChild(messageDiv);
-    messages.scrollTop = messages.scrollHeight; // Auto-scroll to bottom
+    msgElement.innerHTML = messageHTML;
+    messagesContainer.appendChild(msgElement);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
   };
 
   const leaveRoom = () => {
     socketio.emit("leave", {}, () => {
-        window.location.href = "{{ url_for('lounge') }}";
+      window.location.href = "{{ url_for('room_lobby') }}";
     });
   }
 
   socketio.on("message", (data) => {
-    createMessage(data.name, data.message, data.time, data.profile_pic);
+    displayMessage(data.name, data.message, data.time, data.profile_pic);
   });
 
   const sendMessage = () => {
-    const messageInput = document.getElementById("message");
-    if (messageInput.value.trim() === "") return;
-    socketio.emit("message", { data: messageInput.value });
-    messageInput.value = "";
+    const inputField = document.getElementById("message-text");
+    if (inputField.value.trim() === "") return;
+    socketio.emit("message", { data: inputField.value });
+    inputField.value = "";
   };
 
-  // Allow sending with Enter key
-  document.getElementById("message").addEventListener("keyup", function(event) {
-      if (event.key === "Enter") {
-          sendMessage();
-      }
+  document.getElementById("message-text").addEventListener("keyup", function (event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
   });
 
 </script>
 {% for msg in messages %}
 <script type="text/javascript">
-  createMessage("{{msg.name}}", "{{msg.message}}", "{{msg.time}}", `{{msg.profile_pic | safe}}`);
+  displayMessage("{{msg.name}}", "{{msg.message}}", "{{msg.time}}", `{{msg.profile_pic | safe}}`);
 </script>
 {% endfor %}
 {% endblock %}

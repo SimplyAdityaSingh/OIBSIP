@@ -1,13 +1,13 @@
-/* General Body Styles */
+/* Base Styles */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #060010;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #0d0015;
     margin: 0;
     padding: 0;
-    position: relative; /* For absolute positioning of children */
+    position: relative;
 }
 
-.main-content {
+.page-wrapper {
     position: relative;
     z-index: 1;
     display: flex;
@@ -15,8 +15,8 @@ body {
     align-items: center;
     height: 100vh;
     width: 100%;
-    pointer-events: none; /* Allow events to pass through */
-    padding-top: 70px; /* Add padding for the fixed header */
+    pointer-events: none;
+    padding-top: 75px;
     box-sizing: border-box;
 }
 
@@ -25,17 +25,17 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 10px 20px;
+    padding: 12px 25px;
     box-sizing: border-box;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
     z-index: 10;
-    color: white;
-    pointer-events: auto; /* Make header interactive */
-    gap: 20px;
+    color: #ffffff;
+    pointer-events: auto;
+    gap: 25px;
 }
 
 header > span {
@@ -43,315 +43,313 @@ header > span {
     text-align: left;
 }
 
-.form {
+.form-container {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
 }
 
 h1, h2, h3, h4, h5 {
-    color: #eee;
+    color: #f0f0f0;
 }
 
-/* Form Styles for Dark Background */
-.dark-bg-form {
+/* Form Styling */
+.styled-form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 18px;
     text-align: center;
-    pointer-events: auto; /* Make form interactive */
-    background-color: rgba(10, 0, 20, 0.5);
-    padding: 40px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    pointer-events: auto;
+    background-color: rgba(15, 0, 25, 0.6);
+    padding: 45px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
 }
 
-.dark-bg-form .form-field {
+.styled-form .input-field {
     display: flex;
     flex-direction: column;
     text-align: left;
 }
 
-.dark-bg-form .form-field label {
-    margin-bottom: 5px;
-    color: #ccc;
+.styled-form .input-field label {
+    margin-bottom: 6px;
+    color: #d0d0d0;
 }
 
-.dark-bg-form input[type="text"],
-.dark-bg-form input[type="password"] {
-    padding: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
-    font-size: 16px;
-    background-color: rgba(0, 0, 0, 0.2);
-    color: white;
+.styled-form input[type="text"],
+.styled-form input[type="password"] {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
 }
 
-.dark-bg-form .input-group {
+.styled-form .input-wrapper {
     position: relative;
 }
 
-.dark-bg-form .input-group input {
+.styled-form .input-wrapper input {
     width: 100%;
     box-sizing: border-box;
-    padding-right: 80px;
+    padding-right: 85px;
 }
 
-.dark-bg-form .input-group button {
+.styled-form .input-wrapper button {
     position: absolute;
-    right: 5px;
+    right: 6px;
     top: 50%;
     transform: translateY(-50%);
-    height: 80%;
+    height: 78%;
     background: transparent;
     border: none;
-    color: #00aaff;
+    color: #00b8ff;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* General Button Styles */
-.btn {
-    padding: 10px 15px;
+/* Button Styles */
+.action-btn {
+    padding: 12px 18px;
     border: none;
-    border-radius: 4px;
-    font-size: 16px;
+    border-radius: 5px;
+    font-size: 15px;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    text-decoration: none; /* For 'a' tags styled as buttons */
-    color: white; /* Default text color for buttons */
-    display: inline-block; /* For 'a' tags */
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+    color: #ffffff;
+    display: inline-block;
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
 }
 
-.btn:active {
-    transform: translateY(0) scale(0.98);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+.action-btn:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
 }
 
-.btn-primary {
-    background-color: #007bff;
-    color: white;
+.btn-main {
+    background-color: #0084ff;
+    color: #ffffff;
 }
 
-.btn-primary:hover {
-    background-color: #0056b3;
+.btn-main:hover {
+    background-color: #0066cc;
 }
 
-.btn-secondary {
-    background-color: #6c757d;
-    color: white;
+.btn-alt {
+    background-color: #707580;
+    color: #ffffff;
 }
 
-.btn-secondary:hover {
-    background-color: #5a6268;
+.btn-alt:hover {
+    background-color: #5c6169;
 }
 
-.btn-danger {
-    background-color: #dc3545;
-    color: white;
+.btn-warning {
+    background-color: #e63946;
+    color: #ffffff;
 }
 
-.btn-danger:hover {
-    background-color: #c82333;
+.btn-warning:hover {
+    background-color: #d62828;
 }
 
-
-.btn-container {
+.button-group {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 
-/* Account Page Styles */
-.account-container {
+/* Profile Page */
+.profile-section {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.current-pic {
-    width: 100px;
-    height: 100px;
+.avatar-current {
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    margin: 0 auto 20px;
+    margin: 0 auto 25px;
 }
 
-.pic-grid {
+.avatar-selector {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
-.pic-option {
-    width: 60px;
-    height: 60px;
+.avatar-choice {
+    width: 65px;
+    height: 65px;
     cursor: pointer;
     border: 2px solid transparent;
     border-radius: 50%;
     transition: border-color 0.3s;
 }
 
-.pic-option:hover {
-    border-color: #00aaff;
+.avatar-choice:hover {
+    border-color: #00b8ff;
 }
 
-.pic-option input {
+.avatar-choice input {
     display: none;
 }
 
-.header-actions {
+.header-buttons {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 
-header .profile-container {
+header .user-info {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
     flex-shrink: 0;
 }
 
-
-/* Chat Room Styles */
-.message-box {
+/* Chat Interface */
+.chat-container {
   width: 100%;
-  max-width: 800px;
-  height: calc(100vh - 90px);
-  background-color: rgba(10, 0, 20, 0.5);
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 850px;
+  height: calc(100vh - 95px);
+  background-color: rgba(15, 0, 25, 0.6);
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  pointer-events: auto; /* Make content interactive */
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
 }
 
-.bottom-link {
-    margin-top: 20px;
-    color: #ccc;
+.link-text {
+    margin-top: 25px;
+    color: #d0d0d0;
 }
 
-.bottom-link a {
-    color: #00aaff;
+.link-text a {
+    color: #00b8ff;
     text-decoration: none;
 }
 
-.messages {
+.chat-messages {
   flex-grow: 1;
-  padding: 20px;
+  padding: 25px;
   overflow-y: auto;
   overflow-x: hidden;
   background-color: transparent;
 }
 
-.message {
+.chat-message {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 15px;
-    gap: 10px;
+    margin-bottom: 18px;
+    gap: 12px;
     max-width: 100%;
     box-sizing: border-box;
 }
 
-.profile-pic {
-    width: 40px;
-    height: 40px;
+.user-avatar {
+    width: 45px;
+    height: 45px;
     flex-shrink: 0;
 }
 
-.profile-pic svg {
+.user-avatar svg {
     width: 100%;
     height: 100%;
     border-radius: 50%;
 }
 
-.message .text {
-    padding: 10px 15px;
-    border-radius: 15px;
+.chat-message .message-content {
+    padding: 12px 18px;
+    border-radius: 18px;
     overflow-wrap: break-word;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     flex-shrink: 1;
     min-width: 0;
-    color: #eee;
+    color: #f0f0f0;
 }
 
-.message .text > div {
+.chat-message .message-content > div {
     display: block;
 }
 
-.message strong {
-    color: #87CEEB; /* Light Sky Blue for names */
-    margin-right: 5px;
+.chat-message strong {
+    color: #5eb3f6;
+    margin-right: 6px;
 }
 
-.message .muted {
-    font-size: 0.8em;
-    color: #aaa;
+.chat-message .timestamp {
+    font-size: 0.85em;
+    color: #b0b0b0;
     margin-left: auto;
-    padding-top: 5px;
+    padding-top: 6px;
     align-self: flex-end;
 }
 
-.message.sent {
+.chat-message.outgoing {
     flex-direction: row-reverse;
 }
 
-.message.sent .text {
-    background-color: rgba(0, 123, 255, 0.3);
+.chat-message.outgoing .message-content {
+    background-color: rgba(0, 132, 255, 0.35);
     align-items: flex-end;
 }
 
-.message.received .text {
-    background-color: rgba(108, 117, 125, 0.3);
+.chat-message.incoming .message-content {
+    background-color: rgba(112, 117, 128, 0.35);
 }
 
-.inputs {
+.message-input-area {
   display: flex;
-  padding: 10px;
+  padding: 12px;
   background-color: transparent;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-#message {
+#message-text {
     flex-grow: 1;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    margin-right: 10px;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 22px;
+    margin-right: 12px;
 }
 
-#send-btn {
-    padding: 10px 20px;
+#submit-message {
+    padding: 12px 22px;
 }
 
-/* Error Message */
-.error {
-    color: red;
-    margin-bottom: 10px;
+/* Error Display */
+.error-message {
+    color: #ff4444;
+    margin-bottom: 12px;
 }
 
 :root {
-  --col-gap: 2%;
-  --row-gap: 2%;
-  --cube-perspective: 99999999px;
-  --cube-face-border: 1px solid #fff;
-  --cube-face-bg: #060010;
+  --grid-gap-col: 2.5%;
+  --grid-gap-row: 2.5%;
+  --perspective-val: 99999999px;
+  --face-border: 1px solid #ffffff;
+  --face-bg-color: #0d0015;
 }
 
-.default-animation {
+.background-animation {
   position: absolute;
   top: 0;
   left: 0;
@@ -364,18 +362,18 @@ header .profile-container {
   align-items: center;
 }
 
-.default-animation--scene {
+.animation-grid {
   display: grid;
   width: 100%;
   height: 100%;
-  column-gap: var(--col-gap);
-  row-gap: var(--row-gap);
-  perspective: var(--cube-perspective);
+  column-gap: var(--grid-gap-col);
+  row-gap: var(--grid-gap-row);
+  perspective: var(--perspective-val);
   grid-template-columns: repeat(20, 1fr);
   grid-auto-rows: 1fr;
 }
 
-.cube {
+.grid-cube {
   position: relative;
   width: 100%;
   height: 100%;
@@ -383,50 +381,50 @@ header .profile-container {
   transform-style: preserve-3d;
 }
 
-.cube::before {
+.grid-cube::before {
   content: '';
   position: absolute;
-  top: -36px;
-  right: -36px;
-  bottom: -36px;
-  left: -36px;
+  top: -38px;
+  right: -38px;
+  bottom: -38px;
+  left: -38px;
 }
 
-.default-animation .cube-face {
+.background-animation .cube-side {
   position: absolute;
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--cube-face-bg);
-  border: var(--cube-face-border);
+  background: var(--face-bg-color);
+  border: var(--face-border);
   opacity: 1;
 }
 
-.default-animation .cube-face--top {
+.background-animation .cube-side--top {
   transform: translateY(-50%) rotateX(90deg);
 }
 
-.default-animation .cube-face--bottom {
+.background-animation .cube-side--bottom {
   transform: translateY(50%) rotateX(-90deg);
 }
 
-.default-animation .cube-face--left {
+.background-animation .cube-side--left {
   transform: translateX(-50%) rotateY(-90deg);
 }
 
-.default-animation .cube-face--right {
+.background-animation .cube-side--right {
   transform: translateX(50%) rotateY(90deg);
 }
 
-.default-animation .cube-face--back,
-.default-animation .cube-face--front {
+.background-animation .cube-side--back,
+.background-animation .cube-side--front {
   transform: rotateY(-90deg) translateX(50%) rotateY(90deg);
 }
 
  @media (max-width: 768px) {
-  .default-animation--scene {
+  .animation-grid {
     width: 100%;
   }
 }
