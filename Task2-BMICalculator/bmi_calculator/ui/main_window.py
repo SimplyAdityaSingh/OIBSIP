@@ -9,8 +9,8 @@ class BMITrackerWindow(QMainWindow):
     
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Health BMI Tracker")
-        self.setGeometry(120, 120, 820, 620)
+        self.setWindowTitle("🏥 BMI Health Tracker - Modern Edition")
+        self.setGeometry(100, 100, 950, 720)
         
         self.data_store = BMIDataStore()
         self._setup_interface()
@@ -25,6 +25,7 @@ class BMITrackerWindow(QMainWindow):
         self.entry_panel.calculation_requested.connect(self._process_bmi_calculation)
         self.entry_panel.user_selection_changed.connect(self._load_user_history)
         self.entry_panel.new_user_requested.connect(self._register_new_user)
+        self.entry_panel.user_deletion_requested.connect(self._delete_user)
         self.tab_container.addTab(self.entry_panel, "BMI Calculator")
         
         # History tab
@@ -104,4 +105,19 @@ class BMITrackerWindow(QMainWindow):
             QMessageBox.information(
                 self, "History Cleared",
                 "All BMI history has been deleted successfully."
+            )
+    
+    def _delete_user(self, user_id):
+        """Delete a user completely from the system."""
+        if self.data_store.delete_user(user_id):
+            QMessageBox.information(
+                self, "User Deleted",
+                "User and all associated records have been deleted successfully."
+            )
+            self.entry_panel.refresh_users()
+            self.trends_panel.update_data([])
+        else:
+            QMessageBox.warning(
+                self, "Deletion Failed",
+                "Failed to delete user. Please try again."
             )

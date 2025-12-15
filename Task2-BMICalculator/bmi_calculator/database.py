@@ -107,3 +107,19 @@ class BMIDataStore:
                 "DELETE FROM bmi_entries WHERE user_id = ?",
                 (user_id,)
             )
+    
+    def delete_user(self, user_id):
+        """Delete a user and all their BMI records from the system."""
+        with self._get_db_connection() as conn:
+            cursor = conn.cursor()
+            # First delete all BMI entries for this user
+            cursor.execute(
+                "DELETE FROM bmi_entries WHERE user_id = ?",
+                (user_id,)
+            )
+            # Then delete the user profile
+            cursor.execute(
+                "DELETE FROM user_profiles WHERE user_id = ?",
+                (user_id,)
+            )
+            return cursor.rowcount > 0
