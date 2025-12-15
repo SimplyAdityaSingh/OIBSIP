@@ -3,27 +3,17 @@ from PyQt6.QtWidgets import (
     QHeaderView, QPushButton, QLabel
 )
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QPainter, QPixmap
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 import matplotlib.dates as mdates
 import datetime
-import os
 
 class TrendsDisplayPanel(QWidget):
     """Widget for displaying BMI history and trends."""
     
     def __init__(self):
         super().__init__()
-        self.bg_image = QPixmap(os.path.join(os.path.dirname(__file__), "history_background.png"))
         self._build_ui()
-    
-    def paintEvent(self, event):
-        """Custom paint event to draw background image."""
-        painter = QPainter(self)
-        if not self.bg_image.isNull():
-            painter.drawPixmap(self.rect(), self.bg_image)
-        super().paintEvent(event)
     
     def _build_ui(self):
         """Construct the user interface."""

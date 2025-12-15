@@ -3,8 +3,6 @@ from PyQt6.QtWidgets import (
     QPushButton, QComboBox, QMessageBox, QFormLayout, QInputDialog
 )
 from PyQt6.QtCore import pyqtSignal, Qt
-from PyQt6.QtGui import QPainter, QPixmap
-import os
 
 class DataEntryPanel(QWidget):
     """Widget for entering BMI calculation data."""
@@ -18,15 +16,7 @@ class DataEntryPanel(QWidget):
     def __init__(self, data_store):
         super().__init__()
         self.data_store = data_store
-        self.bg_image = QPixmap(os.path.join(os.path.dirname(__file__), "background.png"))
         self._build_ui()
-    
-    def paintEvent(self, event):
-        """Custom paint event to draw background image."""
-        painter = QPainter(self)
-        if not self.bg_image.isNull():
-            painter.drawPixmap(self.rect(), self.bg_image)
-        super().paintEvent(event)
     
     def _build_ui(self):
         """Construct the user interface."""
